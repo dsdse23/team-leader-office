@@ -2590,7 +2590,7 @@ function layoutGentle(){
 
 /* ═════════ 양복 입은 신사 ═════════ */
 var SKIN = { f1:'#F9DCC3', f2:'#F0C4A2', shade:'#DCAA86', line:'#B98663' };
-var SUIT = { hi:'#3E4E6C', mid:'#2B3752', lo:'#1B2437', lapel:'#36445F', collar:'#46577A' };
+var SUIT = { hi:'#4A5C7C', mid:'#354562', lo:'#222E46', lapel:'#3E4E6D', collar:'#546892' };
 var HAIRC = { hi:'#3B313A', mid:'#251F28', lo:'#171319' };
 
 /* 재킷 실루엣 */
@@ -2622,7 +2622,7 @@ function drawGentleBody(){
   var hrx = hr * 0.68, hry = hr * 0.86;
   var sy  = hy + hr * 1.36;
   var bot = hy + hr * 2.72;
-  var tw  = L.bodyW * 0.94;
+  var tw  = L.bodyW * 0.86;
 
   /* ── 목 ── */
   rrFill(px - hr * 0.26, hy + hry * 0.55, hr * 0.52, sy - hy - hry * 0.55 + hr * 0.20, hr * 0.16,
@@ -2639,6 +2639,12 @@ function drawGentleBody(){
   /* 창문 쪽 하이라이트 */
   ctx.fillStyle = lin(px - tw, sy, px - tw * 0.10, sy + hr * 0.9, [[0, 'rgba(178,202,234,0.22)'], [1, 'rgba(178,202,234,0)']]);
   fillR(px - tw, sy - hr, tw * 0.9, hr * 3);
+  /* 창문 쪽 가장자리 광 */
+  ctx.strokeStyle = 'rgba(186,210,240,0.30)'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(px - tw * 0.99, sy - hr * 0.18);
+  ctx.quadraticCurveTo(px - tw * 0.86, sy - hr * 0.34, px - tw * 0.56, sy - hr * 0.34);
+  ctx.stroke();
   /* 어깨 솔기 */
   line(px - tw * 0.66, sy - hr * 0.30, px - tw * 0.56, sy + hr * 0.14, 'rgba(10,16,26,0.20)', 1, 1);
   line(px + tw * 0.66, sy - hr * 0.30, px + tw * 0.56, sy + hr * 0.14, 'rgba(10,16,26,0.16)', 1, 1);
@@ -2706,6 +2712,11 @@ function drawGentleBody(){
   ctx.closePath();
   ctx.fillStyle = lin(px - kw, ty, px + kw, vb, [[0, '#7E2938'], [0.55, '#6E2230'], [1, '#571826']]);
   ctx.fill();
+
+  /* ── 재킷 앞단추 ── */
+  circ(px + hr * 0.02, vb + hr * 0.28, Math.max(1.1, hr * 0.038), '#1A2438');
+  circ(px + hr * 0.02, vb + hr * 0.28, Math.max(0.6, hr * 0.018), 'rgba(190,208,232,0.55)');
+  circ(px + hr * 0.02, vb + hr * 0.62, Math.max(1.1, hr * 0.038), '#1A2438');
 
   /* ── 손수건(포켓 스퀘어) ── */
   var psx = px - tw * 0.56, psy = sy + hr * 0.24;
@@ -2923,8 +2934,8 @@ function drawGentleArms(){
 
   var kbTop = P(DESK.cx, DESK.cy, DESK.z + 0.02);
   var handY = kbTop[1] + L.kb.dy - 1;
-  var lx = px - 24, ly = handY + wobL;
-  var rx = px + 24, ry = handY + wobR;
+  var lx = px - 22, ly = handY + wobL;
+  var rx = px + 22, ry = handY + wobR;
 
   var sip = pd.sip;
   if(sip > 0){
@@ -2934,7 +2945,7 @@ function drawGentleArms(){
   }
 
   var shY = hy + hr * 1.44;
-  var lShx = px - L.bodyW * 0.78, rShx = px + L.bodyW * 0.78;
+  var lShx = px - L.bodyW * 0.72, rShx = px + L.bodyW * 0.72;
   sleeveTo(lShx, shY, lx, ly, -11, 13.5);
   sleeveTo(rShx, shY, rx, ry, 11, 13.5);
   cuffAndHand(lShx, shY, lx, ly, 13.5);
