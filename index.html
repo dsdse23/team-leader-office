@@ -2754,23 +2754,17 @@ function drawGentleBody(){
   /* ── 머리카락 (가르마) ── */
   ctx.save();
   ctx.beginPath();
-  ctx.moveTo(px - hrx * 1.00, hy - hry * 0.32);
+  ctx.moveTo(px - hrx * 1.00, hy - hry * 0.22);
   ctx.bezierCurveTo(px - hrx * 1.15, hy - hry * 0.88, px - hrx * 0.86, hy - hry * 1.10, px - hrx * 0.26, hy - hry * 1.14);
-  ctx.bezierCurveTo(px + hrx * 0.42, hy - hry * 1.18, px + hrx * 1.06, hy - hry * 0.90, px + hrx * 1.00, hy - hry * 0.26);
+  ctx.bezierCurveTo(px + hrx * 0.42, hy - hry * 1.18, px + hrx * 1.06, hy - hry * 0.90, px + hrx * 1.00, hy - hry * 0.18);
   /* 안쪽 헤어라인 — 왼쪽으로 갈수록 조금 낮아지는 옆가르마 */
   ctx.bezierCurveTo(px + hrx * 0.94, hy - hry * 0.42, px + hrx * 0.80, hy - hry * 0.50, px + hrx * 0.56, hy - hry * 0.50);
   ctx.bezierCurveTo(px + hrx * 0.30, hy - hry * 0.50, px + hrx * 0.04, hy - hry * 0.60, px - hrx * 0.22, hy - hry * 0.64);
-  ctx.bezierCurveTo(px - hrx * 0.50, hy - hry * 0.66, px - hrx * 0.78, hy - hry * 0.54, px - hrx * 0.90, hy - hry * 0.38);
-  ctx.bezierCurveTo(px - hrx * 0.94, hy - hry * 0.33, px - hrx * 0.98, hy - hry * 0.31, px - hrx * 1.00, hy - hry * 0.32);
+  ctx.bezierCurveTo(px - hrx * 0.50, hy - hry * 0.66, px - hrx * 0.80, hy - hry * 0.50, px - hrx * 0.92, hy - hry * 0.30);
+  ctx.bezierCurveTo(px - hrx * 0.96, hy - hry * 0.24, px - hrx * 0.98, hy - hry * 0.21, px - hrx * 1.00, hy - hry * 0.22);
   ctx.closePath();
   ctx.fillStyle = lin(px - hrx * 0.4, hy - hry * 1.05, px + hrx * 0.6, hy - hry * 0.1, [[0, HAIRC.hi], [0.46, HAIRC.mid], [1, HAIRC.lo]]);
   ctx.fill();
-  /* 가장자리 림라이트 */
-  ctx.strokeStyle = 'rgba(214,200,214,0.22)'; ctx.lineWidth = Math.max(1.2, hr * 0.030);
-  ctx.beginPath();
-  ctx.moveTo(px - hrx * 0.94, hy - hry * 0.52);
-  ctx.quadraticCurveTo(px - hrx * 1.04, hy - hry * 0.86, px - hrx * 0.62, hy - hry * 1.04);
-  ctx.stroke();
   /* 가르마 선 */
   ctx.strokeStyle = 'rgba(12,9,14,0.30)'; ctx.lineWidth = Math.max(1, hr * 0.024);
   ctx.beginPath();
