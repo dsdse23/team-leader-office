@@ -2609,10 +2609,10 @@ function jacketPath(px, sy, tw, bot, hr){
 function headPath(px, hy, hrx, hry){
   ctx.beginPath();
   ctx.moveTo(px, hy - hry);
-  ctx.bezierCurveTo(px + hrx * 1.06, hy - hry * 0.98, px + hrx * 1.03, hy + hry * 0.08, px + hrx * 0.92, hy + hry * 0.44);
-  ctx.bezierCurveTo(px + hrx * 0.80, hy + hry * 0.80, px + hrx * 0.44, hy + hry * 1.02, px, hy + hry * 1.02);
-  ctx.bezierCurveTo(px - hrx * 0.44, hy + hry * 1.02, px - hrx * 0.80, hy + hry * 0.80, px - hrx * 0.92, hy + hry * 0.44);
-  ctx.bezierCurveTo(px - hrx * 1.03, hy + hry * 0.08, px - hrx * 1.06, hy - hry * 0.98, px, hy - hry);
+  ctx.bezierCurveTo(px + hrx * 1.06, hy - hry * 0.98, px + hrx * 1.02, hy + hry * 0.06, px + hrx * 0.86, hy + hry * 0.42);
+  ctx.bezierCurveTo(px + hrx * 0.70, hy + hry * 0.78, px + hrx * 0.38, hy + hry * 1.00, px, hy + hry * 1.00);
+  ctx.bezierCurveTo(px - hrx * 0.38, hy + hry * 1.00, px - hrx * 0.70, hy + hry * 0.78, px - hrx * 0.86, hy + hry * 0.42);
+  ctx.bezierCurveTo(px - hrx * 1.02, hy + hry * 0.06, px - hrx * 1.06, hy - hry * 0.98, px, hy - hry);
   ctx.closePath();
 }
 
@@ -2651,7 +2651,7 @@ function drawGentleBody(){
   ctx.restore();
 
   /* ── 셔츠 ── */
-  var vt = sy - hr * 0.34, vb = sy + hr * 0.56, vw = hr * 0.40;
+  var vt = sy - hr * 0.26, vb = sy + hr * 0.62, vw = hr * 0.58;
   ctx.beginPath();
   ctx.moveTo(px - vw, vt);
   ctx.lineTo(px + vw, vt);
@@ -2665,26 +2665,26 @@ function drawGentleBody(){
   ctx.fillStyle = '#FFFFFF';
   ctx.strokeStyle = 'rgba(178,196,216,0.9)'; ctx.lineWidth = 0.9;
   ctx.beginPath();
-  ctx.moveTo(px - cw2, vt - hr * 0.02);
-  ctx.lineTo(px - hr * 0.34, vt + hr * 0.12);
-  ctx.lineTo(px - hr * 0.20, vt + hr * 0.30);
-  ctx.lineTo(px - cw2, vt + hr * 0.14);
+  ctx.moveTo(px - cw2, vt - hr * 0.10);
+  ctx.lineTo(px - hr * 0.44, vt + hr * 0.08);
+  ctx.lineTo(px - hr * 0.26, vt + hr * 0.26);
+  ctx.lineTo(px - cw2, vt + hr * 0.10);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(px + cw2, vt - hr * 0.02);
-  ctx.lineTo(px + hr * 0.34, vt + hr * 0.12);
-  ctx.lineTo(px + hr * 0.20, vt + hr * 0.30);
-  ctx.lineTo(px + cw2, vt + hr * 0.14);
+  ctx.moveTo(px + cw2, vt - hr * 0.10);
+  ctx.lineTo(px + hr * 0.44, vt + hr * 0.08);
+  ctx.lineTo(px + hr * 0.26, vt + hr * 0.26);
+  ctx.lineTo(px + cw2, vt + hr * 0.10);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
   /* ── 재킷 라펠 ── */
   function lapel(sx){
     ctx.beginPath();
-    ctx.moveTo(px + sx * hr * 0.13, vt - hr * 0.06);
-    ctx.lineTo(px + sx * tw * 0.50, sy - hr * 0.20);
-    ctx.quadraticCurveTo(px + sx * tw * 0.30, sy + hr * 0.20, px + sx * tw * 0.26, sy + hr * 0.50);
-    ctx.lineTo(px + sx * hr * 0.05, vb + hr * 0.06);
-    ctx.lineTo(px + sx * hr * 0.03, vt + hr * 0.30);
+    ctx.moveTo(px + sx * hr * 0.30, vt - hr * 0.04);
+    ctx.lineTo(px + sx * tw * 0.56, sy - hr * 0.22);
+    ctx.quadraticCurveTo(px + sx * tw * 0.34, sy + hr * 0.22, px + sx * tw * 0.30, sy + hr * 0.54);
+    ctx.lineTo(px + sx * hr * 0.10, vb + hr * 0.08);
+    ctx.lineTo(px + sx * hr * 0.20, vt + hr * 0.26);
     ctx.closePath();
     ctx.fillStyle = lin(px + sx * tw * 0.1, sy - hr * 0.2, px + sx * tw * 0.3, vb, [[0, SUIT.collar], [1, SUIT.lapel]]);
     ctx.fill();
@@ -2694,7 +2694,7 @@ function drawGentleBody(){
   lapel(-1); lapel(1);
 
   /* ── 넥타이 ── */
-  var ky = vt + hr * 0.02, kw = hr * 0.145;
+  var ky = vt + hr * 0.02, kw = hr * 0.125;
   ctx.fillStyle = '#5E1C28';
   ctx.beginPath();
   ctx.moveTo(px - kw * 0.80, ky);
@@ -2754,47 +2754,33 @@ function drawGentleBody(){
   /* ── 머리카락 (가르마) ── */
   ctx.save();
   ctx.beginPath();
-  ctx.moveTo(px - hrx * 1.04, hy - hry * 0.22);
-  ctx.bezierCurveTo(px - hrx * 1.16, hy - hry * 0.96, px - hrx * 0.52, hy - hry * 1.20, px - hrx * 0.04, hy - hry * 1.14);
-  ctx.bezierCurveTo(px + hrx * 0.62, hy - hry * 1.10, px + hrx * 1.14, hy - hry * 0.82, px + hrx * 1.04, hy - hry * 0.12);
-  /* 안쪽 헤어라인 — 왼쪽은 낮게, 오른쪽으로 갈수록 올라가는 옆가르마 */
-  ctx.bezierCurveTo(px + hrx * 0.99, hy - hry * 0.32, px + hrx * 0.84, hy - hry * 0.40, px + hrx * 0.60, hy - hry * 0.42);
-  ctx.bezierCurveTo(px + hrx * 0.34, hy - hry * 0.44, px + hrx * 0.06, hy - hry * 0.52, px - hrx * 0.18, hy - hry * 0.60);
-  ctx.bezierCurveTo(px - hrx * 0.42, hy - hry * 0.66, px - hrx * 0.66, hy - hry * 0.56, px - hrx * 0.82, hy - hry * 0.34);
-  ctx.bezierCurveTo(px - hrx * 0.90, hy - hry * 0.24, px - hrx * 0.97, hy - hry * 0.21, px - hrx * 1.04, hy - hry * 0.22);
+  ctx.moveTo(px - hrx * 1.00, hy - hry * 0.12);
+  ctx.bezierCurveTo(px - hrx * 1.20, hy - hry * 0.66, px - hrx * 0.90, hy - hry * 1.12, px - hrx * 0.26, hy - hry * 1.16);
+  ctx.bezierCurveTo(px + hrx * 0.40, hy - hry * 1.20, px + hrx * 1.04, hy - hry * 0.92, px + hrx * 1.02, hy - hry * 0.20);
+  /* 안쪽 헤어라인 — 왼쪽으로 갈수록 낮아지는 옆가르마 */
+  ctx.bezierCurveTo(px + hrx * 0.98, hy - hry * 0.40, px + hrx * 0.82, hy - hry * 0.46, px + hrx * 0.58, hy - hry * 0.46);
+  ctx.bezierCurveTo(px + hrx * 0.30, hy - hry * 0.46, px + hrx * 0.02, hy - hry * 0.58, px - hrx * 0.24, hy - hry * 0.62);
+  ctx.bezierCurveTo(px - hrx * 0.56, hy - hry * 0.66, px - hrx * 0.86, hy - hry * 0.50, px - hrx * 0.92, hy - hry * 0.14);
+  ctx.bezierCurveTo(px - hrx * 0.95, hy - hry * 0.12, px - hrx * 0.98, hy - hry * 0.12, px - hrx * 1.00, hy - hry * 0.12);
   ctx.closePath();
   ctx.fillStyle = lin(px - hrx * 0.4, hy - hry * 1.05, px + hrx * 0.6, hy - hry * 0.1, [[0, HAIRC.hi], [0.46, HAIRC.mid], [1, HAIRC.lo]]);
   ctx.fill();
-  /* 구레나룻 */
-  ctx.fillStyle = HAIRC.mid;
-  ctx.beginPath();
-  ctx.moveTo(px - hrx * 0.97, hy - hry * 0.26);
-  ctx.lineTo(px - hrx * 0.80, hy - hry * 0.16);
-  ctx.lineTo(px - hrx * 0.76, hy + hry * 0.06);
-  ctx.lineTo(px - hrx * 0.88, hy + hry * 0.02);
-  ctx.closePath(); ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(px + hrx * 0.97, hy - hry * 0.26);
-  ctx.lineTo(px + hrx * 0.80, hy - hry * 0.16);
-  ctx.lineTo(px + hrx * 0.76, hy + hry * 0.06);
-  ctx.lineTo(px + hrx * 0.88, hy + hry * 0.02);
-  ctx.closePath(); ctx.fill();
-  /* 가르마 · 광택 */
-  ctx.strokeStyle = 'rgba(206,188,200,0.30)'; ctx.lineWidth = Math.max(1.2, hr * 0.032);
-  ctx.beginPath();
-  ctx.moveTo(px - hrx * 0.22, hy - hry * 1.02);
-  ctx.quadraticCurveTo(px + hrx * 0.26, hy - hry * 0.94, px + hrx * 0.62, hy - hry * 0.60);
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(216,200,214,0.20)'; ctx.lineWidth = Math.max(1, hr * 0.024);
-  ctx.beginPath();
-  ctx.moveTo(px - hrx * 0.74, hy - hry * 0.66);
-  ctx.quadraticCurveTo(px - hrx * 0.34, hy - hry * 0.94, px + hrx * 0.06, hy - hry * 0.92);
-  ctx.stroke();
   /* 가르마 선 */
-  ctx.strokeStyle = 'rgba(12,9,14,0.35)'; ctx.lineWidth = Math.max(1, hr * 0.026);
+  ctx.strokeStyle = 'rgba(12,9,14,0.30)'; ctx.lineWidth = Math.max(1, hr * 0.024);
   ctx.beginPath();
-  ctx.moveTo(px - hrx * 0.30, hy - hry * 1.06);
-  ctx.quadraticCurveTo(px - hrx * 0.28, hy - hry * 0.86, px - hrx * 0.22, hy - hry * 0.66);
+  ctx.moveTo(px - hrx * 0.30, hy - hry * 1.04);
+  ctx.quadraticCurveTo(px - hrx * 0.26, hy - hry * 0.86, px - hrx * 0.24, hy - hry * 0.64);
+  ctx.stroke();
+  /* 광택 */
+  ctx.strokeStyle = 'rgba(206,188,200,0.28)'; ctx.lineWidth = Math.max(1.2, hr * 0.032);
+  ctx.beginPath();
+  ctx.moveTo(px - hrx * 0.16, hy - hry * 1.02);
+  ctx.quadraticCurveTo(px + hrx * 0.30, hy - hry * 0.94, px + hrx * 0.64, hy - hry * 0.58);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(216,200,214,0.18)'; ctx.lineWidth = Math.max(1, hr * 0.024);
+  ctx.beginPath();
+  ctx.moveTo(px - hrx * 0.76, hy - hry * 0.62);
+  ctx.quadraticCurveTo(px - hrx * 0.36, hy - hry * 0.94, px + hrx * 0.02, hy - hry * 0.94);
   ctx.stroke();
   ctx.restore();
 
