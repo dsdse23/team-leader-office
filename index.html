@@ -2651,7 +2651,7 @@ function drawGentleBody(){
   ctx.restore();
 
   /* ── 셔츠 ── */
-  var vt = sy - hr * 0.38, vb = sy + hr * 0.54, vw = hr * 0.46;
+  var vt = sy - hr * 0.34, vb = sy + hr * 0.56, vw = hr * 0.40;
   ctx.beginPath();
   ctx.moveTo(px - vw, vt);
   ctx.lineTo(px + vw, vt);
@@ -2661,20 +2661,20 @@ function drawGentleBody(){
   ctx.fill();
 
   /* ── 셔츠 카라 (목에 붙는 작은 깃) ── */
-  var cw2 = hr * 0.13;
+  var cw2 = hr * 0.12;
   ctx.fillStyle = '#FFFFFF';
   ctx.strokeStyle = 'rgba(178,196,216,0.9)'; ctx.lineWidth = 0.9;
   ctx.beginPath();
-  ctx.moveTo(px - cw2, vt - hr * 0.10);
-  ctx.lineTo(px - hr * 0.40, vt + hr * 0.06);
-  ctx.lineTo(px - hr * 0.24, vt + hr * 0.26);
-  ctx.lineTo(px - cw2, vt + hr * 0.10);
+  ctx.moveTo(px - cw2, vt - hr * 0.02);
+  ctx.lineTo(px - hr * 0.34, vt + hr * 0.12);
+  ctx.lineTo(px - hr * 0.20, vt + hr * 0.30);
+  ctx.lineTo(px - cw2, vt + hr * 0.14);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(px + cw2, vt - hr * 0.10);
-  ctx.lineTo(px + hr * 0.40, vt + hr * 0.06);
-  ctx.lineTo(px + hr * 0.24, vt + hr * 0.26);
-  ctx.lineTo(px + cw2, vt + hr * 0.10);
+  ctx.moveTo(px + cw2, vt - hr * 0.02);
+  ctx.lineTo(px + hr * 0.34, vt + hr * 0.12);
+  ctx.lineTo(px + hr * 0.20, vt + hr * 0.30);
+  ctx.lineTo(px + cw2, vt + hr * 0.14);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
   /* ── 재킷 라펠 ── */
@@ -2745,8 +2745,7 @@ function drawGentleBody(){
   ctx.fillStyle = lin(px + hrx * 0.15, hy, px + hrx, hy + hry * 0.4, [[0, 'rgba(224,168,132,0)'], [1, 'rgba(206,146,112,0.26)']]);
   fillR(px + hrx * 0.15, hy - hry, hrx, hry * 2);
   /* 볼 · 턱 그늘 */
-  ell(px - hrx * 0.56, hy + hry * 0.30, hrx * 0.26, hry * 0.16, 'rgba(206,148,116,0.14)');
-  ell(px, hy + hry * 0.82, hrx * 0.66, hry * 0.22, 'rgba(206,148,116,0.16)');
+  ell(px, hy + hry * 0.86, hrx * 0.56, hry * 0.18, 'rgba(206,148,116,0.10)');
   ctx.restore();
 
   /* ── 이마 ── */
@@ -2946,8 +2945,8 @@ function drawGentleArms(){
 
   var shY = hy + hr * 1.44;
   var lShx = px - L.bodyW * 0.72, rShx = px + L.bodyW * 0.72;
-  sleeveTo(lShx, shY, lx, ly, -11, 13.5);
-  sleeveTo(rShx, shY, rx, ry, 11, 13.5);
+  sleeveTo(lShx, shY, lx, ly, -6, 13.5);
+  sleeveTo(rShx, shY, rx, ry, 6, 13.5);
   cuffAndHand(lShx, shY, lx, ly, 13.5);
   cuffAndHand(rShx, shY, rx, ry, 13.5);
   if(sip > 0.02) drawMug(rx, ry, sip);
